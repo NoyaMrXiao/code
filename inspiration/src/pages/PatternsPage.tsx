@@ -27,18 +27,18 @@ export function PatternsPage() {
         <Tabs
           value={filter}
           onValueChange={(value) => setFilter(value as "all" | Category)}
-          className="mb-6"
+          className="mb-5"
         >
-          <TabsList aria-label="靈感分類" className="gap-2">
+          <TabsList aria-label="靈感分類" className="gap-1.5">
             {filters.map((item) => (
-              <TabsTrigger key={item.id} value={item.id} className="touch-target px-4 text-[15px]">
+              <TabsTrigger key={item.id} value={item.id} className="touch-target px-3 text-[14px]">
                 {item.label}
               </TabsTrigger>
             ))}
           </TabsList>
         </Tabs>
 
-        <section className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3">
+        <section className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
           {visible.map((board, index) => (
             <ScreenCard key={board.id} board={board} index={index} />
           ))}
