@@ -1,21 +1,28 @@
 # 圖念 Atelier
 
-靜態靈感設計簿：收集 App / iOS 介面中的關鍵圖式，並拆成**產品思考**與**設計思考**，方便在 iPad 上即時翻看。
+靈感設計簿：收集 App / iOS 介面關鍵圖式，並拆成產品思考與設計思考。
 
-## 本機預覽
+## 技術棧
+
+- React
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- React Router
+
+## 開發
 
 ```bash
 cd inspiration
-python3 -m http.server 8765 --bind 127.0.0.1
+npm install
+npm run dev
 ```
 
-打開 `http://127.0.0.1:8765`。
+## 建置
 
-## 結構
+```bash
+npm run build
+npm run preview
+```
 
-- `index.html` — 首頁與靈感列表
-- `boards/` — 各主題靈感板（導覽、Sheet、Onboarding、列表、搜尋、手勢）
-- `css/main.css` — 樣式（偏 iPad 閱讀）
-- `js/main.js` — 篩選與頂欄互動
-
-畫面為教學用示意重建，不是特定 App 的截圖複製。
+適合在 iPad Safari 閱讀；畫面為教學示意，非特定 App 截圖。

@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 95%;
+    --foreground: 210 28% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 28% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 28% 12%;
+    --primary: 210 28% 12%;
+    --primary-foreground: 204 33% 97%;
+    --secondary: 200 28% 92%;
+    --secondary-foreground: 210 28% 16%;
+    --muted: 205 24% 90%;
+    --muted-foreground: 210 14% 42%;
+    --accent: 171 63% 33%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 18% 84%;
+    --input: 210 18% 84%;
+    --ring: 171 63% 33%;
+    --radius: 0.9rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-h-dvh bg-background font-sans text-foreground antialiased;
+    background-image:
+      radial-gradient(1200px 700px at 12% -10%, rgba(159, 214, 204, 0.45), transparent 55%),
+      radial-gradient(900px 600px at 90% 8%, rgba(140, 176, 210, 0.35), transparent 50%),
+      linear-gradient(180deg, #e8eef4 0%, #eef3f7 38%, #e6edf3 100%);
+    background-attachment: fixed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .safe-px {
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  .safe-pt {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+
+  .safe-pb {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+}
