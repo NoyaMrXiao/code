@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { Minus, Plus, X, ZoomIn } from "lucide-react"
+import { ChevronLeft, ChevronRight, Minus, Plus, X, ZoomIn } from "lucide-react"
 
 import type { MediaItem } from "@/data/boards"
 import { cn } from "@/lib/utils"
@@ -124,6 +124,34 @@ export function MediaLightbox({
           }
         }}
       >
+        {items.length > 1 && (
+          <>
+            <button
+              type="button"
+              className="absolute left-3 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 backdrop-blur hover:bg-white/25 disabled:opacity-30 md:left-5"
+              disabled={index <= 0}
+              onClick={(event) => {
+                event.stopPropagation()
+                onIndexChange(Math.max(0, index - 1))
+              }}
+              aria-label="上一張"
+            >
+              <ChevronLeft className="size-7" />
+            </button>
+            <button
+              type="button"
+              className="absolute right-3 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 backdrop-blur hover:bg-white/25 disabled:opacity-30 md:right-5"
+              disabled={index >= items.length - 1}
+              onClick={(event) => {
+                event.stopPropagation()
+                onIndexChange(Math.min(items.length - 1, index + 1))
+              }}
+              aria-label="下一張"
+            >
+              <ChevronRight className="size-7" />
+            </button>
+          </>
+        )}
         {item.type === "video" ? (
           <video
             className="h-auto max-h-[calc(100dvh-7.5rem)] w-auto max-w-full rounded-lg object-contain"
@@ -180,7 +208,7 @@ export function MediaLightbox({
         className="pb-4 text-center text-xs text-white/55 safe-pb"
         onClick={(event) => event.stopPropagation()}
       >
-        點空白關閉 · 點圖放大／還原 · 拖曳移動
+        點空白關閉 · 左右切換截圖 · 點圖放大／還原
       </p>
     </div>
   )
