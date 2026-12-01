@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#eef3f7" />
+  <title>手勢與微互動 · 圖念</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <style>
+    .swipe-demo {
+      position: relative;
+      margin-top: 18px;
+      height: 64px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #e8edf3;
+    }
+    .swipe-actions {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: stretch;
+    }
+    .swipe-actions button {
+      width: 72px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .swipe-actions .arch { background: #8e8e93; }
+    .swipe-actions .del { background: #ff3b30; }
+    .swipe-front {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 14px;
+      background: #fff;
+      border-radius: 14px;
+      transform: translateX(-56px);
+      animation: swipe-hint 2.8s ease-in-out infinite;
+      box-shadow: 0 8px 20px rgba(0,0,0,.06);
+    }
+    @keyframes swipe-hint {
+      0%, 20% { transform: translateX(0); }
+      45%, 65% { transform: translateX(-56px); }
+      85%, 100% { transform: translateX(0); }
+    }
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #007aff;
+      box-shadow: 0 0 0 0 rgba(0,122,255,.45);
+      animation: pulse 1.8s ease-out infinite;
+    }
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 12px rgba(0,122,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,122,255,0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">圖念</span><span class="brand-sub">Atelier</span></a>
+    <nav class="nav"><a href="../index.html#gallery">靈感</a><a class="is-active" href="gestures.html">手勢</a></nav>
+  </header>
+
+  <header class="board-hero">
+    <nav class="crumb"><a href="../index.html">圖念</a><span>/</span><span>手勢與微互動</span></nav>
+    <h1 class="board-title">手勢與微互動</h1>
+    <p class="board-desc">手勢是可學習的產品語言。它必須可發現、可撤銷，並與系統習慣對齊。</p>
+  </header>
+
+  <div class="board-layout">
+    <div class="stage">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="ios-nav"><span class="back">‹ 收件</span><span>手勢</span><span></span></div>
+          <div class="ios-content">
+            <div style="display:flex;align-items:center;gap:8px;margin:6px 0 14px">
+              <div class="pulse-dot" aria-hidden="true"></div>
+              <div style="font-size:13px;color:#6b7280">向左滑查看快捷動作</div>
+            </div>
+            <div class="swipe-demo" aria-label="滑動手勢示意">
+              <div class="swipe-actions">
+                <button class="arch" type="button">封存</button>
+                <button class="del" type="button">刪除</button>
+              </div>
+              <div class="swipe-front">
+                <div class="avatar" style="width:36px;height:36px"></div>
+                <div>
+                  <div style="font-weight:600;font-size:14px">設計覆盤邀請</div>
+                  <div style="font-size:12px;color:#8e8e93">今天 10:20</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:18px;padding:14px;border-radius:14px;background:#eef3f8;font-size:13px;color:#3a4a5c;line-height:1.45">
+              長按可進入多選；下拉可重新整理。手勢越多，越需要第一次的輕提示。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="thinking">
+      <section class="think-panel">
+        <span class="think-kicker">產品思考</span>
+        <h2>效率捷徑，不是唯一路</h2>
+        <ul>
+          <li>破壞性動作（刪除）必須有確認或可復原，不能只靠隱藏手勢。</li>
+          <li>新手要能用可見按鈕完成同一件事；手勢是加速器。</li>
+          <li>手勢語義盡量跟隨系統：左滑動作、下拉刷新、邊緣返回。</li>
+        </ul>
+        <div class="prompt-box">若某手勢每週使用率極低，它可能在製造學習成本，而不是效率。</div>
+      </section>
+
+      <section class="think-panel">
+        <span class="think-kicker">設計思考</span>
+        <h2>回饋要跟手</h2>
+        <ul>
+          <li>位移、透明度、色塊展開應跟手指同步，結束再做 settle 動畫。</li>
+          <li>首次揭示可用提示點或一次教育氣泡，之後不要反覆打擾。</li>
+          <li>減少同時競爭的手勢；同一區域只保留一個主導方向。</li>
+        </ul>
+        <div class="prompt-box">在 iPad 上驗證：滑動閾值是否因螢幕變大而需要調整？</div>
+      </section>
+
+      <nav class="nav-boards">
+        <a href="search.html">← 搜尋</a>
+        <a href="../index.html#gallery">回到靈感列表 →</a>
+      </nav>
+    </div>
+  </div>
+
+  <footer class="footer"><p>圖念 · 教學示意，非特定 App 截圖。</p></footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

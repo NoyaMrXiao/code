@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#eef3f7" />
+  <title>Sheet 與半模態 · 圖念</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">圖念</span><span class="brand-sub">Atelier</span></a>
+    <nav class="nav"><a href="../index.html#gallery">靈感</a><a class="is-active" href="sheets.html">Sheet</a></nav>
+  </header>
+
+  <header class="board-hero">
+    <nav class="crumb" aria-label="麵包屑"><a href="../index.html">圖念</a><span>/</span><span>Sheet 與半模態</span></nav>
+    <h1 class="board-title">Sheet 與半模態</h1>
+    <p class="board-desc">半模態讓用戶「暫時分心，但不迷路」。它適合短任務、可撤銷決策，而不是深度編輯。</p>
+  </header>
+
+  <div class="board-layout">
+    <div class="stage">
+      <div class="phone">
+        <div class="phone-screen" style="background:linear-gradient(#d8e2ec,#b7c7d8)">
+          <div class="phone-notch"></div>
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div style="padding:48px 18px 0;color:#1c1c1e">
+            <div style="font-size:13px;opacity:.7">專案</div>
+            <div style="font-size:24px;font-weight:700;letter-spacing:-0.03em">春季改版</div>
+            <div style="margin-top:18px;height:120px;border-radius:16px;background:rgba(255,255,255,.55)"></div>
+          </div>
+          <div class="sheet" role="dialog" aria-label="分享選項">
+            <div class="sheet-handle"></div>
+            <div style="font-weight:700;font-size:17px;margin-bottom:8px">分享給團隊</div>
+            <div class="list-row"><div class="avatar"></div><div style="flex:1"><div style="font-weight:600">複製連結</div><div style="font-size:12px;color:#8e8e93">任何人可檢視</div></div></div>
+            <div class="list-row"><div class="avatar" style="background:linear-gradient(135deg,#f0b27a,#e67e4a)"></div><div style="flex:1"><div style="font-weight:600">邀請編輯</div><div style="font-size:12px;color:#8e8e93">需要登入</div></div></div>
+            <div class="cta-ios">完成</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="thinking">
+      <section class="think-panel">
+        <span class="think-kicker">產品思考</span>
+        <h2>保留脈絡，完成次級任務</h2>
+        <ul>
+          <li>Sheet 適合：分享、篩選、快速設定、確認選項。</li>
+          <li>若任務需要大量輸入或跨頁思考，應推入完整頁，而不是硬塞進 Sheet。</li>
+          <li>用戶必須能「一眼看出怎麼離開」：下滑、點遮罩、或明確取消。</li>
+        </ul>
+        <div class="prompt-box">判斷法則：任務完成後，用戶是否還需要看見背後那頁的狀態？需要 → Sheet。</div>
+      </section>
+
+      <section class="think-panel">
+        <span class="think-kicker">設計思考</span>
+        <h2>層級、遮罩、手勢一致</h2>
+        <ul>
+          <li>背後內容微縮／變暗，建立「臨時層」的空間感。</li>
+          <li>頂部把手是可互動暗示，不只是裝飾線。</li>
+          <li>高度分档（中／高）對應內容量，避免空白過多或內容被裁切。</li>
+        </ul>
+        <div class="prompt-box">動效重點：進場跟手指速度相關，離場要有可中斷的下滑手勢。</div>
+      </section>
+
+      <nav class="nav-boards">
+        <a href="navigation.html">← 導覽</a>
+        <a href="onboarding.html">下一則：Onboarding →</a>
+      </nav>
+    </div>
+  </div>
+
+  <footer class="footer"><p>圖念 · 教學示意，非特定 App 截圖。</p></footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
