@@ -1,37 +1,61 @@
+import { useState } from "react"
 import { Link, Navigate, useParams } from "react-router-dom"
 
 import { SiteFooter } from "@/components/layout/SiteFooter"
 import { SiteHeader } from "@/components/layout/SiteHeader"
-import { BoardMock } from "@/components/phone/mocks"
+import { MediaLightbox, ZoomHint } from "@/components/media/MediaLightbox"
 import { Badge } from "@/components/ui/badge"
-import { getAdjacentBoards, getBoard } from "@/data/boards"
+import { categoryMeta, getAdjacentBoards, getBoard } from "@/data/boards"
 
 export function BoardPage() {
   const { slug = "" } = useParams()
   const board = getBoard(slug)
+  const [open, setOpen] = useState(false)
+  const [mediaIndex, setMediaIndex] = useState(0)
 
   if (!board) {
     return <Navigate to="/" replace />
   }
 
   const { prev, next } = getAdjacentBoards(board.slug)
+  const meta = categoryMeta[board.category]
 
   return (
     <div className="min-h-dvh">
       <SiteHeader />
 
-      <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-4 pb-10 pt-5 md:px-6 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] lg:items-start">
+      <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-4 pb-10 pt-5 md:px-6 lg:grid-cols-[minmax(280px,420px)_minmax(0,1fr)] lg:items-start">
         <aside className="lg:sticky lg:top-[72px]">
-          <div className="rounded-2xl bg-[#e8eaee] p-6 gallery-dot ring-1 ring-black/[0.04]">
-            <div className="mx-auto flex justify-center">
-              <BoardMock mock={board.mock} />
-            </div>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {board.tags.map((tag) => (
-              <Badge key={tag} variant="secondary">
-                {tag}
-              </Badge>
+          <div className="space-y-3">
+            {board.media.map((item, index) => (
+              <button
+                key={`${item.src}-${index}`}
+                type="button"
+                className="group relative block w-full overflow-hidden rounded-2xl bg-[#e8eaee] p-3 ring-1 ring-black/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+                onClick={() => {
+                  setMediaIndex(index)
+                  setOpen(true)
+                }}
+              >
+                {item.type === "video" ? (
+                  <video
+                    className="aspect-[9/19] w-full rounded-[18px] object-cover"
+                    src={item.src}
+                    poster={item.poster}
+                    muted
+                    playsInline
+                  />
+                ) : (
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="aspect-[9/19] w-full rounded-[18px] object-cover"
+                  />
+                )}
+                <span className="pointer-events-none absolute bottom-5 right-5 opacity-90 transition group-hover:opacity-100">
+                  <ZoomHint />
+                </span>
+              </button>
             ))}
           </div>
         </aside>
@@ -42,17 +66,31 @@ export function BoardPage() {
               Explore
             </Link>
             <span>/</span>
+            <span>{meta.labelZh}</span>
+            <span>/</span>
             <span className="text-foreground">{board.title}</span>
           </nav>
 
-          <p className="mb-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            Pattern
-          </p>
+          <div className="mb-3 flex flex-wrap gap-1.5">
+            <Badge variant="secondary">{meta.labelZh}</Badge>
+            {board.tags.map((tag) => (
+              <Badge key={tag} variant="outline">
+                {tag}
+              </Badge>
+            ))}
+          </div>
+
           <h1 className="font-display text-[30px] font-bold tracking-tight text-ink md:text-[36px]">
             {board.title}
           </h1>
           <p className="mt-2 max-w-[54ch] text-[15px] leading-relaxed text-muted-foreground">
             {board.description}
+          </p>
+          <p className="mt-3 text-[13px] text-muted-foreground">
+            靈感來源：{board.inspiredBy}
+          </p>
+          <p className="mt-1 text-[12px] text-muted-foreground/80">
+            畫面為教學重建示意，非官方 App Store 截圖複製。點圖可放大檢視。
           </p>
 
           <div className="mt-8 grid gap-6">
@@ -124,6 +162,14 @@ export function BoardPage() {
       </div>
 
       <SiteFooter />
+
+      <MediaLightbox
+        items={board.media}
+        index={mediaIndex}
+        open={open}
+        onClose={() => setOpen(false)}
+        onIndexChange={setMediaIndex}
+      />
     </div>
   )
 }

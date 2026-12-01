@@ -1,13 +1,22 @@
-export type BoardFilter = "structure" | "flow" | "content" | "gesture"
+export type Category = "onboarding" | "product" | "style"
+
+export type MediaItem = {
+  type: "image" | "video"
+  src: string
+  alt: string
+  poster?: string
+}
 
 export type Board = {
   id: string
   slug: string
   title: string
   summary: string
+  category: Category
+  inspiredBy: string
   tags: string[]
-  filters: BoardFilter[]
   description: string
+  media: MediaItem[]
   product: {
     title: string
     points: string[]
@@ -18,183 +27,355 @@ export type Board = {
     points: string[]
     prompt: string
   }
-  mock: "navigation" | "sheets" | "onboarding" | "lists" | "search" | "gestures"
+}
+
+const shot = (file: string) => `${import.meta.env.BASE_URL}shots/${file}`
+
+export const categoryMeta: Record<
+  Category,
+  { label: string; labelZh: string; blurb: string }
+> = {
+  onboarding: {
+    label: "Onboarding",
+    labelZh: "引導流程",
+    blurb: "第一次打開 App 如何建立信任與完成首個成功時刻。",
+  },
+  product: {
+    label: "Product",
+    labelZh: "產品參考",
+    blurb: "核心任務、資訊架構與高頻場景怎麼被組織。",
+  },
+  style: {
+    label: "Style",
+    labelZh: "設計風格",
+    blurb: "材質、字級、色彩與動勢形成的視覺語氣。",
+  },
 }
 
 export const boards: Board[] = [
   {
-    id: "navigation",
-    slug: "navigation",
-    title: "導覽與 Tab Bar",
-    summary: "iOS 底欄如何承載主要任務，又不搶內容焦點。",
-    tags: ["結構", "資訊架構"],
-    filters: ["structure"],
+    id: "onboarding-welcome",
+    slug: "onboarding-welcome",
+    title: "歡迎頁：價值一句話",
+    summary: "用大幅視覺與極短文案，先說清「你為什麼該留下」。",
+    category: "onboarding",
+    inspiredBy: "Apple Design Award 級旅行／工具類 App 的開場節奏",
+    tags: ["Onboarding", "ADA"],
     description:
-      "底欄不是裝飾，而是產品的「主要工作台」。它決定用戶每天回來得最快的三到五件事。",
+      "獲獎 App 的歡迎頁很少堆功能列表，而是先用一個情緒畫面 + 一句價值主張，再給明確前進按鈕。",
+    media: [
+      {
+        type: "image",
+        src: shot("ada-onboarding-welcome.jpg"),
+        alt: "Onboarding welcome screen inspired by Apple Design Award apps",
+      },
+    ],
     product: {
-      title: "底欄是「核心任務清單」",
+      title: "先承諾結果，再談功能",
       points: [
-        "每個 Tab 應對應高頻、可獨立成立的任務，而不是功能分區目錄。",
-        "首個 Tab 通常是「回來得最快的價值」：今日、收件、首頁動態。",
-        "超過 5 個 Tab 通常代表產品還沒敢刪除次要路徑。",
+        "首屏只回答：用這個 App 之後，生活會多出什麼？",
+        "CTA 應導向第一個可完成動作，而不是註冊牆。",
+        "可跳過／稍後，降低被強迫感。",
       ],
-      prompt: "問自己：如果只能保留三個入口，哪三個能支撐產品的北星指標？",
+      prompt: "如果只能留一行字，用戶會不會仍知道這產品為誰解決什麼？",
     },
     design: {
-      title: "可見但不搶戲",
+      title: "畫面大於說明書",
       points: [
-        "選中態用色與圖示填實，未選中保持低對比，讓內容區主導視線。",
-        "標籤用短詞（2–4 字），避免句子化命名破壞掃讀節奏。",
-        "大內容頁面時，底欄可隨滾動輕微隱藏／顯示，但要可預期。",
+        "主視覺佔據大部分視窗，文案層級嚴格收斂。",
+        "進度點暗示還有步驟，但不搶 CTA。",
+        "留白與字距傳達「精品感」，接近 ADA 評審偏好。",
       ],
-      prompt: "對照 HIG：Tab 是平行世界切換；推入式導覽才是層級深入。",
+      prompt: "關掉文案後，單看畫面是否仍像同一個產品品類？",
     },
-    mock: "navigation",
   },
   {
-    id: "sheets",
-    slug: "sheets",
-    title: "Sheet 與半模態",
-    summary: "不離開當前脈絡，完成次級任務的產品取捨。",
-    tags: ["流程", "層級"],
-    filters: ["flow", "structure"],
+    id: "onboarding-permission",
+    slug: "onboarding-permission",
+    title: "權限請求：先給理由",
+    summary: "通知／定位等權限出現在價值已成立之後。",
+    category: "onboarding",
+    inspiredBy: "ADA 健康與效率類 App 的權限敘事",
+    tags: ["Onboarding", "Trust"],
     description:
-      "半模態讓用戶「暫時分心，但不迷路」。它適合短任務、可撤銷決策，而不是深度編輯。",
+      "系統權限彈窗前，先用自有畫面解釋「為什麼需要」。這是獲獎產品常見的信任設計。",
+    media: [
+      {
+        type: "image",
+        src: shot("ada-onboarding-permission.jpg"),
+        alt: "Permission education screen inspired by award-winning iOS apps",
+      },
+    ],
     product: {
-      title: "保留脈絡，完成次級任務",
+      title: "權限是交易成本",
       points: [
-        "Sheet 適合：分享、篩選、快速設定、確認選項。",
-        "若任務需要大量輸入或跨頁思考，應推入完整頁，而不是硬塞進 Sheet。",
-        "用戶必須能「一眼看出怎麼離開」：下滑、點遮罩、或明確取消。",
+        "只在用戶即將用到該能力時請求。",
+        "拒絕路徑必須仍能完成核心流程。",
+        "文案講收益，不講技術細節。",
       ],
-      prompt: "判斷法則：任務完成後，用戶是否還需要看見背後那頁的狀態？需要 → Sheet。",
+      prompt: "用戶點「不允許」後，產品是否仍然可用、可理解？",
     },
     design: {
-      title: "層級、遮罩、手勢一致",
+      title: "單一焦點、雙軌離開",
       points: [
-        "背後內容微縮／變暗，建立「臨時層」的空間感。",
-        "頂部把手是可互動暗示，不只是裝飾線。",
-        "高度分档（中／高）對應內容量，避免空白過多或內容被裁切。",
+        "圖示 + 標題 + 短說明形成單一閱讀路徑。",
+        "主按鈕與次要文字鏈形成清晰層級。",
+        "背景乾淨，避免與系統 Alert 視覺衝突。",
       ],
-      prompt: "動效重點：進場跟手指速度相關，離場要有可中斷的下滑手勢。",
+      prompt: "拇指是否能不思考就點到主行動？",
     },
-    mock: "sheets",
   },
   {
-    id: "onboarding",
-    slug: "onboarding",
-    title: "Onboarding 與空狀態",
-    summary: "第一次見面如何建立信任，並把用戶推進第一個成功時刻。",
-    tags: ["流程", "成長"],
-    filters: ["flow"],
+    id: "onboarding-ready",
+    slug: "onboarding-ready",
+    title: "完成態：送進第一個任務",
+    summary: "結束引導時，直接把用戶推入可成功的首個操作。",
+    category: "onboarding",
+    inspiredBy: "ADA 消費與創作類 App 的 activation 收尾",
+    tags: ["Onboarding", "Activation"],
     description:
-      "空不是失敗，是產品還沒被填滿。好的空狀態把焦慮轉成第一個可完成的動作。",
+      "好的收尾不是「恭喜你看完簡報」，而是「你現在可以開始做 X」。",
+    media: [
+      {
+        type: "image",
+        src: shot("ada-onboarding-ready.jpg"),
+        alt: "Onboarding completion screen leading into first success",
+      },
+    ],
     product: {
-      title: "導向第一個成功時刻",
+      title: "用行動關閉引導",
       points: [
-        "Onboarding 的目標不是「介紹功能」，而是讓用戶體驗一次核心價值。",
-        "空狀態要給一個明確主按鈕，以及可跳過的次路徑。",
-        "權限請求（通知、相簿）應出現在「為什麼需要」已成立之後。",
+        "完成頁的主按鈕應進入真實任務，而不是首頁閒逛。",
+        "若有範例資料，標註可替換，降低空白焦慮。",
+        "記錄 activation 事件作為成長指標。",
       ],
-      prompt: "寫下：用戶完成哪個動作後，會覺得「這個 App 值得留下」？",
+      prompt: "從打開 App 到第一次「哇」需要幾步？能否再減一步？",
     },
     design: {
-      title: "少字、強動作、可掃讀",
+      title: "慶祝克制、行動清晰",
       points: [
-        "標題一句話，說明價值；副文最多兩行，解釋代價或方式。",
-        "插畫／抽象形狀服務情緒，不要變成說明書插圖牆。",
-        "分頁點與「稍後」提供控制感，降低被強迫完成的壓力。",
+        "成功視覺短暫且安靜，避免煙火式干擾。",
+        "主 CTA 對比最高。",
+        "色彩延續前幾頁，形成系列感。",
       ],
-      prompt: "檢查對比：主 CTA 是否在拇指熱區，且比次要文字明顯一個層級？",
+      prompt: "完成頁是否看起來像同一套 onboarding 的最後一幀？",
     },
-    mock: "onboarding",
   },
   {
-    id: "lists",
-    slug: "lists",
-    title: "列表密度與掃讀",
-    summary: "內容很多時，如何讓手指與視線一起找到下一步。",
-    tags: ["內容", "掃讀"],
-    filters: ["content", "structure"],
+    id: "product-live-status",
+    slug: "product-live-status",
+    title: "即時狀態儀表",
+    summary: "把高焦慮任務（航班／物流）做成可掃讀的狀態舞台。",
+    category: "product",
+    inspiredBy: "Apple Design Award 旅行追蹤類獲獎產品語彙",
+    tags: ["Product", "ADA", "Status"],
     description:
-      "列表是行動介面最常見的「決策表面」。密度決定用戶是在掃讀，還是在掙扎。",
+      "獲獎產品常把「現在最重要的一件事」放在首屏中央，用地圖／時間軸降低不確定性。",
+    media: [
+      {
+        type: "image",
+        src: shot("ada-product-flight.jpg"),
+        alt: "Live status product screen inspired by award-winning travel apps",
+      },
+    ],
     product: {
-      title: "一行承載一個決策",
+      title: "狀態優先於目錄",
       points: [
-        "主標題回答「這是什麼」；副文回答「為什麼現在相關」。",
-        "狀態標籤（待覆盤、高風險）應服務排序與過濾，而非裝飾。",
-        "若用戶常需要比較兩列，考慮改成可並排的卡片／表格，而不是更密的列表。",
+        "首屏回答「現在怎麼樣了」，不是功能清單。",
+        "次要資訊摺疊進卡片，避免同時搶焦點。",
+        "更新頻率要可感知（剛剛更新／延遲）。",
       ],
-      prompt: "每列最多承載一個主動作。更多動作請放到詳情或滑出手勢。",
+      prompt: "用戶打開 App 的前 3 秒，能否判斷要不要採取行動？",
     },
     design: {
-      title: "對齊、節奏、可點區域",
+      title: "深色舞台 + 高對比資料",
       points: [
-        "圖示／頭像寬度一致，形成垂直節奏，視線可沿左緣快速下滑。",
-        "列高至少滿足拇指點擊；分隔線比色塊分隔更輕、更適合長列表。",
-        "次要資訊降對比，避免與標題搶同一視覺權重。",
+        "地圖／視覺作為情緒錨點，數據用清晰字重。",
+        "玻璃底欄不壓過主內容。",
+        "狀態色語義穩定（準點／延誤）。",
       ],
-      prompt: "在 iPad 上橫看：列表是否仍保有舒適行距，而不是被桌面化壓扁？",
+      prompt: "去掉顏色後，層級是否仍清楚？",
     },
-    mock: "lists",
   },
   {
-    id: "search",
-    slug: "search",
-    title: "搜尋與發現",
-    summary: "從「我想找」到「我被引導找到」的介面語彙。",
-    tags: ["內容", "探索"],
-    filters: ["content", "flow"],
+    id: "product-creation-surface",
+    slug: "product-creation-surface",
+    title: "創作主舞台",
+    summary: "工具類產品把畫布做大，控件收成可召喚的浮層。",
+    category: "product",
+    inspiredBy: "ADA 創意工具類獲獎 App 的工作區哲學",
+    tags: ["Product", "Creation"],
     description:
-      "搜尋同時服務「我知道要找什麼」與「我需要被啟發」。介面要同時容納精準與漫遊。",
+      "創作類獲獎作品幾乎都把「作品本身」當主角，工具是伺候畫布的，而不是反過來。",
+    media: [
+      {
+        type: "image",
+        src: shot("ada-product-canvas.jpg"),
+        alt: "Creation workspace product reference inspired by ADA creative apps",
+      },
+    ],
     product: {
-      title: "查詢與策展並存",
+      title: "減少模式切換",
       points: [
-        "空查詢狀態是策展機會：最近搜尋、熱門主題、編輯精選。",
-        "占位文案可以示範「好的搜尋長什麼樣子」，降低冷啟動。",
-        "篩選芯片是短期意圖切換，不應取代完整篩選面板。",
+        "常用工具一指可達；進階工具二次展開。",
+        "撤銷／重做必須永遠在場。",
+        "匯出是高潮動作，不要藏太深。",
       ],
-      prompt: "若零結果發生，提供可執行的下一步：改關鍵字、清篩選、或去瀏覽精選。",
+      prompt: "新手 30 秒內能否做出第一個可見結果？",
     },
     design: {
-      title: "輸入場是舞台中央",
+      title: "控件讓位給內容",
       points: [
-        "搜尋欄在視覺與拇指路徑上都要容易到達。",
-        "結果列保持與全域列表一致的節奏，降低模式切換成本。",
-        "鍵盤彈出時，關鍵操作（取消、篩選）仍需可見。",
+        "工具列半透明，避免切碎畫布。",
+        "選中態明確但不炫技。",
+        "暗色工作區提升色彩判斷。",
       ],
-      prompt: "iPad 橫向時，可把「精選」放到側欄，搜尋結果佔據主欄。",
+      prompt: "控件隱藏後，畫面是否仍像專業工具？",
     },
-    mock: "search",
   },
   {
-    id: "gestures",
-    slug: "gestures",
-    title: "手勢與微互動",
-    summary: "滑、壓、回彈如何形成可學習的產品語感。",
-    tags: ["手勢", "動效"],
-    filters: ["gesture"],
+    id: "product-calm-loop",
+    slug: "product-calm-loop",
+    title: "安靜的日常循環",
+    summary: "健康／正念類產品用單一動作承載每日回訪。",
+    category: "product",
+    inspiredBy: "ADA 健康與生活類獲獎產品的日循環設計",
+    tags: ["Product", "Habit"],
     description:
-      "手勢是可學習的產品語言。它必須可發現、可撤銷，並與系統習慣對齊。",
+      "不是儀表板堆指標，而是一個可完成的儀式動作 + 溫和回饋。",
+    media: [
+      {
+        type: "image",
+        src: shot("ada-product-mindful.jpg"),
+        alt: "Calm daily loop product screen inspired by wellness award apps",
+      },
+    ],
     product: {
-      title: "效率捷徑，不是唯一路",
+      title: "一屏一事",
       points: [
-        "破壞性動作（刪除）必須有確認或可復原，不能只靠隱藏手勢。",
-        "新手要能用可見按鈕完成同一件事；手勢是加速器。",
-        "手勢語義盡量跟隨系統：左滑動作、下拉刷新、邊緣返回。",
+        "每日主線任務唯一。",
+        "進度回饋即時且可逆。",
+        "社群／商城等次級入口遠離主儀式。",
       ],
-      prompt: "若某手勢每週使用率極低，它可能在製造學習成本，而不是效率。",
+      prompt: "如果用戶每天只打開 20 秒，他能否完成一次有價值的互動？",
     },
     design: {
-      title: "回饋要跟手",
+      title: "柔和、呼吸感、低噪音",
       points: [
-        "位移、透明度、色塊展開應跟手指同步，結束再做 settle 動畫。",
-        "首次揭示可用提示點或一次教育氣泡，之後不要反覆打擾。",
-        "減少同時競爭的手勢；同一區域只保留一個主導方向。",
+        "大圓形／環形引導視線到當下動作。",
+        "字級偏大，資訊密度刻意低。",
+        "動效緩慢，符合品類情緒。",
       ],
-      prompt: "在 iPad 上驗證：滑動閾值是否因螢幕變大而需要調整？",
+      prompt: "靜音截圖是否仍傳達「平靜」？",
     },
-    mock: "gestures",
+  },
+  {
+    id: "style-editorial",
+    slug: "style-editorial",
+    title: "編輯式大字排版",
+    summary: "用海報級字級建立品牌記憶點。",
+    category: "style",
+    inspiredBy: "ADA 視覺表達突出的內容／文化類 App",
+    tags: ["Style", "Typography"],
+    description:
+      "獲獎作品常敢用「過大」的字級與不對稱留白，讓介面像一本精緻刊物。",
+    media: [
+      {
+        type: "image",
+        src: shot("ada-style-editorial.jpg"),
+        alt: "Editorial typography style reference for iOS",
+      },
+    ],
+    product: {
+      title: "風格服務識別",
+      points: [
+        "強排版適合作為品牌入口或內容封面。",
+        "閱讀任務重的頁面要切換到更克制的正文樣式。",
+        "風格一致性比單頁驚艷更重要。",
+      ],
+      prompt: "這套排版能否延展到列表、設定、空狀態？",
+    },
+    design: {
+      title: "對比、節奏、裁切",
+      points: [
+        "超大標題 + 極短副文。",
+        "高對比色塊形成記憶點。",
+        "避免裝飾線與多餘圖標。",
+      ],
+      prompt: "縮成 App Icon 色感，是否仍認得同一套風格？",
+    },
+  },
+  {
+    id: "style-glass",
+    slug: "style-glass",
+    title: "玻璃層與景深",
+    summary: "半透明材質表達層級，而不是到處加陰影卡片。",
+    category: "style",
+    inspiredBy: "ADA 與 iOS 系統材質語彙的精緻用法",
+    tags: ["Style", "Materials"],
+    description:
+      "好的玻璃不是特效秀，而是讓前景控件浮在真實內容之上，保留空間感。",
+    media: [
+      {
+        type: "image",
+        src: shot("ada-style-glass.jpg"),
+        alt: "Glass material style reference inspired by refined iOS apps",
+      },
+    ],
+    product: {
+      title: "層級服務任務切換",
+      points: [
+        "臨時控件用玻璃；永久內容用實底。",
+        "避免整頁毛玻璃導致可讀性崩壞。",
+        "深色／淺色模式都要驗證對比。",
+      ],
+      prompt: "關掉模糊後，資訊架構是否仍然成立？",
+    },
+    design: {
+      title: "透明、模糊、描邊克制",
+      points: [
+        "前景卡片半透明，背景提供景深。",
+        "細描邊勝過厚重投影。",
+        "文字對比必須過無障礙門檻。",
+      ],
+      prompt: "在陽光下（高亮度）是否仍然可讀？",
+    },
+  },
+  {
+    id: "style-motion-graphics",
+    slug: "style-motion-graphics",
+    title: "動態圖形語氣",
+    summary: "用幾何動勢建立年輕、活力但不廉價的品牌感。",
+    category: "style",
+    inspiredBy: "ADA 互動與視覺表達突出的消費級 App",
+    tags: ["Style", "Motion"],
+    description:
+      "動效在獲獎作品裡是「角色」，不是過場。靜幀也要站得住。",
+    media: [
+      {
+        type: "image",
+        src: shot("ada-style-motion.jpg"),
+        alt: "Motion graphics style still inspired by playful award-winning apps",
+      },
+    ],
+    product: {
+      title: "動效承載情緒節點",
+      points: [
+        "用在歡迎、成功、空狀態等情緒點。",
+        "設定頁等效率場景要安靜。",
+        "提供減少動態的系統偏好尊重。",
+      ],
+      prompt: "若完全靜止，品牌是否仍成立？",
+    },
+    design: {
+      title: "形狀語言可複用",
+      points: [
+        "幾何形、配色、節奏要能組成設計系統。",
+        "主 CTA 仍需在動效之上保持可點。",
+        "避免同時多個動畫搶注意力。",
+      ],
+      prompt: "抽出 3 個形狀，能否識別是同一產品家族？",
+    },
   },
 ]
 
@@ -209,4 +390,9 @@ export function getAdjacentBoards(slug: string) {
     prev: boards[index - 1],
     next: boards[index + 1],
   }
+}
+
+export function boardsByCategory(category: Category | "all") {
+  if (category === "all") return boards
+  return boards.filter((board) => board.category === category)
 }

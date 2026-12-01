@@ -2,7 +2,8 @@ export function SiteFooter() {
   return (
     <footer className="mx-auto w-full max-w-[1280px] px-4 pb-8 pt-6 text-[12px] text-muted-foreground safe-pb md:px-6">
       <p>
-        圖念 · 對齊常見設計靈感庫的瀏覽方式。畫面為教學示意重建，非特定 App 截圖。
+        圖念 · 截圖靈感庫。分類：Onboarding／產品參考／設計風格。畫面為 Apple 獲獎 App
+        語彙的教學重建，非官方截圖。
       </p>
     </footer>
   )

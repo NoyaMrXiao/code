@@ -26,7 +26,9 @@ export function SiteHeader() {
             圖
           </span>
           <span className="font-display text-[15px] font-bold tracking-tight">圖念</span>
-          <span className="hidden text-[12px] text-muted-foreground sm:inline">iOS Patterns</span>
+          <span className="hidden text-[12px] text-muted-foreground sm:inline">
+            Shots · ADA inspired
+          </span>
         </Link>
 
         <nav className="flex items-center gap-1 text-[13px]" aria-label="主要導覽">
@@ -43,15 +45,15 @@ export function SiteHeader() {
             Explore
           </NavLink>
           <NavLink
-            to="/boards/navigation"
+            to="/boards/onboarding-welcome"
             className={({ isActive }) =>
               cn(
-                "rounded-full px-3 py-1.5 text-muted-foreground transition hover:bg-black/5 hover:text-foreground",
+                "hidden rounded-full px-3 py-1.5 text-muted-foreground transition hover:bg-black/5 hover:text-foreground sm:inline",
                 isActive && "bg-white text-foreground shadow-sm",
               )
             }
           >
-            Flows
+            Onboarding
           </NavLink>
         </nav>
       </div>
