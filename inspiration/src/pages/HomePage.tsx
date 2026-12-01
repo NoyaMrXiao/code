@@ -35,9 +35,15 @@ export function HomePage() {
               截圖靈感庫
             </h1>
             <p className="mt-1.5 max-w-[52ch] text-[14px] leading-relaxed text-muted-foreground">
-              Onboarding、產品參考、設計風格。以可放大的畫面為主，靈感對齊 Apple 獲獎 App
-              的產品與視覺語彙。
+              Onboarding、產品參考、設計風格，以及近五年 Apple Design Awards
+              獲獎整理：完整截圖可放大，並標註為什麼獲獎。
             </p>
+            <a
+              href="#/ada"
+              className="mt-3 inline-flex text-[13px] font-semibold text-signal-deep hover:underline"
+            >
+              先看 ADA 近五年獲獎整理 →
+            </a>
           </div>
           <p className="shrink-0 text-[13px] text-muted-foreground">{visible.length} shots</p>
         </div>

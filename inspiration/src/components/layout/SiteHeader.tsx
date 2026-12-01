@@ -45,15 +45,15 @@ export function SiteHeader() {
             Explore
           </NavLink>
           <NavLink
-            to="/boards/onboarding-welcome"
+            to="/ada"
             className={({ isActive }) =>
               cn(
-                "hidden rounded-full px-3 py-1.5 text-muted-foreground transition hover:bg-black/5 hover:text-foreground sm:inline",
+                "rounded-full px-3 py-1.5 text-muted-foreground transition hover:bg-black/5 hover:text-foreground",
                 isActive && "bg-white text-foreground shadow-sm",
               )
             }
           >
-            Onboarding
+            ADA 獲獎
           </NavLink>
         </nav>
       </div>
