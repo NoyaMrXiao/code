@@ -22,6 +22,7 @@ export function MediaLightbox({
   const [scale, setScale] = useState(1)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
   const dragging = useRef(false)
+  const moved = useRef(false)
   const last = useRef({ x: 0, y: 0 })
   const item = items[index]
 
@@ -46,7 +47,21 @@ export function MediaLightbox({
   if (!open || !item) return null
 
   const zoomBy = (delta: number) => {
-    setScale((value) => Math.min(4, Math.max(1, Number((value + delta).toFixed(2)))))
+    setScale((value) => {
+      const next = Math.min(4, Math.max(1, Number((value + delta).toFixed(2))))
+      if (next === 1) setOffset({ x: 0, y: 0 })
+      return next
+    })
+  }
+
+  const resetZoom = () => {
+    setScale(1)
+    setOffset({ x: 0, y: 0 })
+  }
+
+  const closeFromBlank = () => {
+    if (moved.current) return
+    onClose()
   }
 
   return (
@@ -55,8 +70,12 @@ export function MediaLightbox({
       role="dialog"
       aria-modal="true"
       aria-label="媒體預覽"
+      onClick={closeFromBlank}
     >
-      <div className="flex items-center justify-between gap-3 px-4 py-3 safe-pt">
+      <div
+        className="flex items-center justify-between gap-3 px-4 py-3 safe-pt"
+        onClick={(event) => event.stopPropagation()}
+      >
         <div className="min-w-0">
           <p className="truncate text-sm text-white/70">
             {index + 1} / {items.length}
@@ -66,61 +85,42 @@ export function MediaLightbox({
         <div className="flex items-center gap-1">
           <button
             type="button"
-            className="rounded-full p-2 hover:bg-white/10"
-            onClick={() => zoomBy(-0.25)}
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"
+            onClick={() => zoomBy(-0.35)}
             aria-label="縮小"
           >
             <Minus className="size-5" />
           </button>
           <button
             type="button"
-            className="rounded-full p-2 hover:bg-white/10"
-            onClick={() => zoomBy(0.25)}
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"
+            onClick={() => zoomBy(0.35)}
             aria-label="放大"
           >
             <Plus className="size-5" />
           </button>
           <button
             type="button"
-            className="rounded-full p-2 hover:bg-white/10"
+            className="flex h-11 min-w-11 items-center justify-center gap-1 rounded-full bg-white px-3 font-semibold text-black hover:bg-white/90"
             onClick={onClose}
-            aria-label="關閉"
+            aria-label="關閉預覽"
           >
             <X className="size-5" />
+            <span className="pr-0.5 text-sm">關閉</span>
           </button>
         </div>
       </div>
 
       <div
-        className="relative flex min-h-0 flex-1 items-center justify-center overflow-auto px-3 pb-4"
+        className="relative flex min-h-0 flex-1 cursor-zoom-out items-center justify-center overflow-auto px-3 pb-4"
+        onPointerDown={() => {
+          moved.current = false
+        }}
+        onClick={closeFromBlank}
         onWheel={(event) => {
           if (event.ctrlKey || event.metaKey) {
             event.preventDefault()
             zoomBy(event.deltaY < 0 ? 0.12 : -0.12)
-          }
-        }}
-        onPointerDown={(event) => {
-          if (scale <= 1) return
-          dragging.current = true
-          last.current = { x: event.clientX, y: event.clientY }
-          ;(event.target as HTMLElement).setPointerCapture?.(event.pointerId)
-        }}
-        onPointerMove={(event) => {
-          if (!dragging.current) return
-          const dx = event.clientX - last.current.x
-          const dy = event.clientY - last.current.y
-          last.current = { x: event.clientX, y: event.clientY }
-          setOffset((value) => ({ x: value.x + dx, y: value.y + dy }))
-        }}
-        onPointerUp={() => {
-          dragging.current = false
-        }}
-        onDoubleClick={() => {
-          if (scale > 1) {
-            setScale(1)
-            setOffset({ x: 0, y: 0 })
-          } else {
-            setScale(2)
           }
         }}
       >
@@ -131,6 +131,7 @@ export function MediaLightbox({
             poster={item.poster}
             controls
             autoPlay
+            onClick={(event) => event.stopPropagation()}
           />
         ) : (
           <img
@@ -144,12 +145,42 @@ export function MediaLightbox({
               transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
             }}
             draggable={false}
+            onClick={(event) => {
+              event.stopPropagation()
+              if (moved.current) return
+              if (scale > 1) {
+                resetZoom()
+              } else {
+                setScale(2)
+              }
+            }}
+            onPointerDown={(event) => {
+              moved.current = false
+              if (scale <= 1) return
+              dragging.current = true
+              last.current = { x: event.clientX, y: event.clientY }
+              event.currentTarget.setPointerCapture(event.pointerId)
+            }}
+            onPointerMove={(event) => {
+              if (!dragging.current) return
+              const dx = event.clientX - last.current.x
+              const dy = event.clientY - last.current.y
+              if (Math.abs(dx) + Math.abs(dy) > 3) moved.current = true
+              last.current = { x: event.clientX, y: event.clientY }
+              setOffset((value) => ({ x: value.x + dx, y: value.y + dy }))
+            }}
+            onPointerUp={() => {
+              dragging.current = false
+            }}
           />
         )}
       </div>
 
-      <p className="pb-4 text-center text-xs text-white/55 safe-pb">
-        雙擊放大 · 捏合／按鈕縮放 · 拖曳移動 · Esc 關閉
+      <p
+        className="pb-4 text-center text-xs text-white/55 safe-pb"
+        onClick={(event) => event.stopPropagation()}
+      >
+        點空白關閉 · 點圖放大／還原 · 拖曳移動
       </p>
     </div>
   )
