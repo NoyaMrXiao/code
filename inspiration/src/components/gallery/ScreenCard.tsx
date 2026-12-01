@@ -24,19 +24,19 @@ export function ScreenCard({ board, index = 0 }: ScreenCardProps) {
       >
         <div
           className={cn(
-            "relative overflow-hidden rounded-2xl bg-[#e7e9ee] p-3 ring-1 ring-black/[0.05] transition duration-300",
+            "relative rounded-2xl bg-[#e7e9ee] p-3 ring-1 ring-black/[0.05] transition duration-300",
             "gallery-dot group-hover:-translate-y-1 group-hover:shadow-lift",
           )}
         >
           <button
             type="button"
-            className="relative block w-full overflow-hidden rounded-[18px] bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+            className="relative block w-full rounded-[18px] bg-[#dfe3ea] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
             onClick={() => setOpen(true)}
             aria-label={`放大查看 ${board.title}`}
           >
             {cover?.type === "video" ? (
               <video
-                className="aspect-[9/19] w-full object-cover"
+                className="mx-auto block h-auto w-full rounded-[18px] object-contain"
                 src={cover.src}
                 poster={cover.poster}
                 muted
@@ -46,11 +46,11 @@ export function ScreenCard({ board, index = 0 }: ScreenCardProps) {
               <img
                 src={cover?.src}
                 alt={cover?.alt ?? board.title}
-                className="aspect-[9/19] w-full object-cover"
+                className="mx-auto block h-auto w-full rounded-[18px] object-contain"
                 loading="lazy"
               />
             )}
-            <span className="pointer-events-none absolute bottom-3 right-3 opacity-0 transition group-hover:opacity-100">
+            <span className="pointer-events-none absolute bottom-3 right-3">
               <ZoomHint />
             </span>
           </button>

@@ -31,7 +31,7 @@ export function BoardPage() {
               <button
                 key={`${item.src}-${index}`}
                 type="button"
-                className="group relative block w-full overflow-hidden rounded-2xl bg-[#e8eaee] p-3 ring-1 ring-black/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+                className="group relative block w-full rounded-2xl bg-[#e8eaee] p-3 ring-1 ring-black/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
                 onClick={() => {
                   setMediaIndex(index)
                   setOpen(true)
@@ -39,7 +39,7 @@ export function BoardPage() {
               >
                 {item.type === "video" ? (
                   <video
-                    className="aspect-[9/19] w-full rounded-[18px] object-cover"
+                    className="mx-auto block h-auto w-full rounded-[18px] object-contain"
                     src={item.src}
                     poster={item.poster}
                     muted
@@ -49,10 +49,10 @@ export function BoardPage() {
                   <img
                     src={item.src}
                     alt={item.alt}
-                    className="aspect-[9/19] w-full rounded-[18px] object-cover"
+                    className="mx-auto block h-auto w-full rounded-[18px] object-contain"
                   />
                 )}
-                <span className="pointer-events-none absolute bottom-5 right-5 opacity-90 transition group-hover:opacity-100">
+                <span className="pointer-events-none absolute bottom-5 right-5">
                   <ZoomHint />
                 </span>
               </button>

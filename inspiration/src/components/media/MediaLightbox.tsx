@@ -92,10 +92,12 @@ export function MediaLightbox({
       </div>
 
       <div
-        className="relative flex flex-1 touch-none items-center justify-center overflow-hidden px-3 pb-6"
+        className="relative flex min-h-0 flex-1 items-center justify-center overflow-auto px-3 pb-4"
         onWheel={(event) => {
-          event.preventDefault()
-          zoomBy(event.deltaY < 0 ? 0.12 : -0.12)
+          if (event.ctrlKey || event.metaKey) {
+            event.preventDefault()
+            zoomBy(event.deltaY < 0 ? 0.12 : -0.12)
+          }
         }}
         onPointerDown={(event) => {
           if (scale <= 1) return
@@ -124,7 +126,7 @@ export function MediaLightbox({
       >
         {item.type === "video" ? (
           <video
-            className="max-h-full max-w-full rounded-lg"
+            className="h-auto max-h-[calc(100dvh-7.5rem)] w-auto max-w-full rounded-lg object-contain"
             src={item.src}
             poster={item.poster}
             controls
@@ -135,7 +137,7 @@ export function MediaLightbox({
             src={item.src}
             alt={item.alt}
             className={cn(
-              "max-h-full max-w-full select-none rounded-lg object-contain shadow-2xl transition-transform duration-150",
+              "h-auto max-h-[calc(100dvh-7.5rem)] w-auto max-w-full select-none rounded-lg object-contain shadow-2xl transition-transform duration-150",
               scale > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in",
             )}
             style={{
@@ -147,7 +149,7 @@ export function MediaLightbox({
       </div>
 
       <p className="pb-4 text-center text-xs text-white/55 safe-pb">
-        雙擊放大 · 滾輪縮放 · 拖曳移動 · Esc 關閉
+        雙擊放大 · 捏合／按鈕縮放 · 拖曳移動 · Esc 關閉
       </p>
     </div>
   )
