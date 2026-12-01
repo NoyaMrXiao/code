@@ -1,166 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#eef3f7" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="description" content="圖念 — 收集 App / iOS 介面靈感，支援產品思考與設計思考的靜態靈感簿。" />
-  <title>圖念 · 靈感設計簿</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css" />
-</head>
-<body>
-  <a class="skip" href="#gallery">跳到靈感列表</a>
-
-  <header class="topbar" id="topbar">
-    <a class="brand" href="index.html" aria-label="圖念首頁">
-      <span class="brand-mark">圖念</span>
-      <span class="brand-sub">Atelier</span>
-    </a>
-    <nav class="nav" aria-label="主要導覽">
-      <a href="#gallery">靈感</a>
-      <a href="#method">方法</a>
-      <a href="boards/navigation.html">開始閱讀</a>
-    </nav>
-  </header>
-
-  <section class="hero" aria-label="首屏">
-    <div class="hero-atmosphere" aria-hidden="true"></div>
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <p class="hero-brand">圖念</p>
-      <h1>把 App 畫面變成可思考的靈感。</h1>
-      <p class="hero-lead">收集 iOS 與產品介面中的關鍵圖式，拆成產品判斷與設計判斷，讓你在 iPad 上隨時翻看、對照、延伸。</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#gallery">瀏覽靈感板</a>
-        <a class="btn btn-ghost" href="#method">看怎麼用</a>
-      </div>
-    </div>
-  </section>
-
-  <main>
-    <section class="section" id="gallery" aria-labelledby="gallery-title">
-      <div class="section-head">
-        <h2 id="gallery-title">靈感板</h2>
-        <p>每張板都有可互動的介面示意，以及產品／設計雙向筆記。</p>
-      </div>
-
-      <div class="filter-row" role="tablist" aria-label="篩選靈感類型">
-        <button class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">全部</button>
-        <button class="filter-chip" data-filter="structure" role="tab" aria-selected="false">結構</button>
-        <button class="filter-chip" data-filter="flow" role="tab" aria-selected="false">流程</button>
-        <button class="filter-chip" data-filter="content" role="tab" aria-selected="false">內容</button>
-        <button class="filter-chip" data-filter="gesture" role="tab" aria-selected="false">手勢</button>
-      </div>
-
-      <div class="board-list" id="board-list">
-        <a class="board-link" href="boards/navigation.html" data-tags="structure">
-          <div class="board-thumb" aria-hidden="true">
-            <div class="mini-phone" style="background:linear-gradient(#f7f8fa,#e8eef5)"></div>
-          </div>
-          <div class="board-meta">
-            <h3>導覽與 Tab Bar</h3>
-            <p>iOS 底欄如何承載主要任務，又不搶內容焦點。</p>
-            <div class="board-tags"><span class="tag">結構</span><span class="tag">資訊架構</span></div>
-          </div>
-          <span class="board-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a class="board-link" href="boards/sheets.html" data-tags="flow structure">
-          <div class="board-thumb" aria-hidden="true">
-            <div class="mini-phone" style="background:linear-gradient(#cfd8e3,#ffffff 55%)"></div>
-          </div>
-          <div class="board-meta">
-            <h3>Sheet 與半模態</h3>
-            <p>不離開當前脈絡，完成次級任務的產品取捨。</p>
-            <div class="board-tags"><span class="tag">流程</span><span class="tag">層級</span></div>
-          </div>
-          <span class="board-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a class="board-link" href="boards/onboarding.html" data-tags="flow">
-          <div class="board-thumb" aria-hidden="true">
-            <div class="mini-phone" style="background:linear-gradient(160deg,#dff0ec,#f4f7fb)"></div>
-          </div>
-          <div class="board-meta">
-            <h3>Onboarding 與空狀態</h3>
-            <p>第一次見面如何建立信任，並把用戶推進第一個成功時刻。</p>
-            <div class="board-tags"><span class="tag">流程</span><span class="tag">成長</span></div>
-          </div>
-          <span class="board-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a class="board-link" href="boards/lists.html" data-tags="content structure">
-          <div class="board-thumb" aria-hidden="true">
-            <div class="mini-phone" style="background:linear-gradient(#ffffff,#e9eef4)"></div>
-          </div>
-          <div class="board-meta">
-            <h3>列表密度與掃讀</h3>
-            <p>內容很多時，如何讓手指與視線一起找到下一步。</p>
-            <div class="board-tags"><span class="tag">內容</span><span class="tag">掃讀</span></div>
-          </div>
-          <span class="board-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a class="board-link" href="boards/search.html" data-tags="content flow">
-          <div class="board-thumb" aria-hidden="true">
-            <div class="mini-phone" style="background:linear-gradient(#eef2f7,#dce8e4)"></div>
-          </div>
-          <div class="board-meta">
-            <h3>搜尋與發現</h3>
-            <p>從「我想找」到「我被引導找到」的介面語彙。</p>
-            <div class="board-tags"><span class="tag">內容</span><span class="tag">探索</span></div>
-          </div>
-          <span class="board-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a class="board-link" href="boards/gestures.html" data-tags="gesture">
-          <div class="board-thumb" aria-hidden="true">
-            <div class="mini-phone" style="background:linear-gradient(145deg,#d7e8f4,#f0f4f8)"></div>
-          </div>
-          <div class="board-meta">
-            <h3>手勢與微互動</h3>
-            <p>滑、壓、回彈如何形成可學習的產品語感。</p>
-            <div class="board-tags"><span class="tag">手勢</span><span class="tag">動效</span></div>
-          </div>
-          <span class="board-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="section" id="method" aria-labelledby="method-title">
-      <div class="section-head">
-        <h2 id="method-title">怎麼用這本靈感簿</h2>
-        <p>圖念不是截圖倉庫，而是把畫面變成可決策的思考材料。</p>
-      </div>
-      <div class="method-grid">
-        <article class="method-block">
-          <h3>產品思考</h3>
-          <ul>
-            <li>這個畫面在解決哪個任務？用戶當下的意圖是什麼？</li>
-            <li>為什麼選這個入口／層級，而不是另一種路徑？</li>
-            <li>成功標準是什麼：更快完成、更少錯誤，還是更高探索？</li>
-          </ul>
-        </article>
-        <article class="method-block">
-          <h3>設計思考</h3>
-          <ul>
-            <li>視覺層級如何引導視線與手指？</li>
-            <li>間距、對比、材質（模糊玻璃、Sheet）如何傳遞狀態？</li>
-            <li>哪些模式符合 iOS HIG，哪些是產品刻意偏離？</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p>圖念 Atelier · 靜態靈感頁，適合 iPad Safari 閱讀。畫面為教學用示意重建，非特定 App 截圖複製。</p>
-  </footer>
-
-  <script src="js/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#eef0f3" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="圖念" />
+    <meta
+      name="description"
+      content="圖念 — 為 iPad 優化的靈感瀏覽：完整介面截圖、ADA 近五年獲獎整理與可放大預覽。"
+    />
+    <title>圖念 · iPad 靈感簿</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
