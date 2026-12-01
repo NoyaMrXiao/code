@@ -1,9 +1,8 @@
 export function SiteFooter() {
   return (
-    <footer className="mx-auto w-full max-w-[1280px] px-4 pb-8 pt-6 text-[12px] text-muted-foreground safe-pb md:px-6">
+    <footer className="ipad-shell px-5 pb-8 pt-4 text-[13px] text-muted-foreground safe-pb md:px-8">
       <p>
-        圖念 · 截圖靈感庫。分類：Onboarding／產品參考／設計風格。畫面為 Apple 獲獎 App
-        語彙的教學重建，非官方截圖。
+        圖念為 iPad 瀏覽服務：完整介面截圖、可放大預覽、ADA 獲獎理由整理。畫面為教學重建示意。
       </p>
     </footer>
   )

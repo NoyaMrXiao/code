@@ -22,21 +22,16 @@ export function ScreenCard({ board, index = 0 }: ScreenCardProps) {
         className="group animate-fade-up"
         style={{ animationDelay: `${Math.min(index, 10) * 35}ms` }}
       >
-        <div
-          className={cn(
-            "relative rounded-2xl bg-[#e7e9ee] p-3 ring-1 ring-black/[0.05] transition duration-300",
-            "gallery-dot group-hover:-translate-y-1 group-hover:shadow-lift",
-          )}
-        >
+        <div className={cn("shot-frame gallery-dot p-3 transition duration-300 group-hover:-translate-y-1 group-hover:shadow-lift md:p-4")}>
           <button
             type="button"
-            className="relative block w-full rounded-[18px] bg-[#dfe3ea] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+            className="relative block w-full rounded-[16px] bg-[#dfe3ea] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
             onClick={() => setOpen(true)}
             aria-label={`放大查看 ${board.title}`}
           >
             {cover?.type === "video" ? (
               <video
-                className="mx-auto block h-auto w-full rounded-[18px] object-contain"
+                className="shot-img rounded-[16px]"
                 src={cover.src}
                 poster={cover.poster}
                 muted
@@ -46,7 +41,7 @@ export function ScreenCard({ board, index = 0 }: ScreenCardProps) {
               <img
                 src={cover?.src}
                 alt={cover?.alt ?? board.title}
-                className="mx-auto block h-auto w-full rounded-[18px] object-contain"
+                className="shot-img rounded-[16px]"
                 loading="lazy"
               />
             )}
@@ -56,24 +51,18 @@ export function ScreenCard({ board, index = 0 }: ScreenCardProps) {
           </button>
         </div>
 
-        <div className="mt-3 space-y-1.5 px-0.5">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="mt-3 space-y-2 px-1">
+          <div className="flex flex-wrap gap-2">
             <Badge variant="secondary">{meta.labelZh}</Badge>
-            {board.tags.slice(0, 2).map((tag) => (
-              <Badge key={tag} variant="outline">
-                {tag}
-              </Badge>
-            ))}
           </div>
-          <h3 className="font-display text-[14px] font-semibold tracking-tight">
+          <h3 className="font-display text-[17px] font-semibold tracking-tight">
             <Link to={`/boards/${board.slug}`} className="hover:underline">
               {board.title}
             </Link>
           </h3>
-          <p className="line-clamp-2 text-[12px] leading-relaxed text-muted-foreground">
+          <p className="line-clamp-2 text-[14px] leading-relaxed text-muted-foreground">
             {board.summary}
           </p>
-          <p className="text-[11px] text-muted-foreground/80">靈感來源：{board.inspiredBy}</p>
         </div>
       </article>
 

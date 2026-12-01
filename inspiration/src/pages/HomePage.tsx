@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react"
+import { Link } from "react-router-dom"
 
 import { ScreenCard } from "@/components/gallery/ScreenCard"
 import { SiteFooter } from "@/components/layout/SiteFooter"
@@ -25,53 +26,43 @@ export function HomePage() {
     <div className="min-h-dvh">
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-[1280px] px-4 pt-5 md:px-6">
-        <div className="mb-5 flex flex-col gap-4 border-b border-border/70 pb-4 sm:flex-row sm:items-end sm:justify-between">
+      <main className="ipad-shell px-5 pb-8 pt-6 safe-px md:px-8">
+        <div className="mb-6 flex flex-col gap-5 rounded-3xl bg-white/70 p-6 ring-1 ring-black/[0.04] md:flex-row md:items-end md:justify-between md:p-8">
           <div className="max-w-2xl">
-            <p className="mb-1 font-display text-[13px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              圖念 · Apple Design Award inspired
+            <p className="mb-1 text-[13px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              iPad First
             </p>
-            <h1 className="font-display text-[28px] font-bold tracking-tight text-ink md:text-[32px]">
-              截圖靈感庫
+            <h1 className="font-display text-[32px] font-bold tracking-tight md:text-[40px]">
+              為 iPad 而生的靈感瀏覽
             </h1>
-            <p className="mt-1.5 max-w-[52ch] text-[14px] leading-relaxed text-muted-foreground">
-              Onboarding、產品參考、設計風格，以及近五年 Apple Design Awards
-              獲獎整理：完整截圖可放大，並標註為什麼獲獎。
+            <p className="mt-2 max-w-[48ch] text-[16px] leading-relaxed text-muted-foreground">
+              大圖、完整介面、好點好放大。建議先從 Apple Design Awards 近五年獲獎整理開始。
             </p>
-            <a
-              href="#/ada"
-              className="mt-3 inline-flex text-[13px] font-semibold text-signal-deep hover:underline"
+            <Link
+              to="/ada"
+              className="mt-4 inline-flex min-h-12 items-center rounded-2xl bg-ink px-5 text-[15px] font-semibold text-white"
             >
-              先看 ADA 近五年獲獎整理 →
-            </a>
+              打開 ADA 獲獎整理
+            </Link>
           </div>
-          <p className="shrink-0 text-[13px] text-muted-foreground">{visible.length} shots</p>
+          <p className="text-[15px] text-muted-foreground">模式靈感 {visible.length} 張</p>
         </div>
 
         <Tabs
           value={filter}
           onValueChange={(value) => setFilter(value as "all" | Category)}
-          className="mb-6"
+          className="mb-7"
         >
-          <TabsList aria-label="靈感分類">
+          <TabsList aria-label="靈感分類" className="gap-2">
             {filters.map((item) => (
-              <TabsTrigger key={item.id} value={item.id}>
+              <TabsTrigger key={item.id} value={item.id} className="touch-target px-4 text-[15px]">
                 {item.label}
               </TabsTrigger>
             ))}
           </TabsList>
         </Tabs>
 
-        {filter !== "all" && (
-          <p className="mb-5 text-[13px] text-muted-foreground">
-            {categoryMeta[filter].blurb}
-          </p>
-        )}
-
-        <section
-          aria-label="靈感截圖網格"
-          className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4"
-        >
+        <section className="grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3">
           {visible.map((board, index) => (
             <ScreenCard key={board.id} board={board} index={index} />
           ))}
