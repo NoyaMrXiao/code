@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
 
 import { ScreenCard } from "@/components/gallery/ScreenCard"
+import { BackBar } from "@/components/layout/BackBar"
 import { SiteFooter } from "@/components/layout/SiteFooter"
 import { SiteHeader } from "@/components/layout/SiteHeader"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -20,11 +21,8 @@ export function PatternsPage() {
   return (
     <div className="min-h-dvh">
       <SiteHeader />
-      <main className="ipad-shell px-5 pb-8 pt-5 safe-px md:px-8">
-        <div className="mb-5 flex items-center justify-between gap-3">
-          <h1 className="font-display text-[22px] font-semibold tracking-tight">模式</h1>
-          <p className="text-[14px] text-muted-foreground">{visible.length}</p>
-        </div>
+      <main className="ipad-shell px-5 pb-8 pt-4 safe-px md:px-8">
+        <BackBar to="/" label="返回首頁" />
 
         <Tabs
           value={filter}

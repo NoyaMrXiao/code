@@ -51,18 +51,13 @@ export function ScreenCard({ board, index = 0 }: ScreenCardProps) {
           </button>
         </div>
 
-        <div className="mt-3 space-y-2 px-1">
-          <div className="flex flex-wrap gap-2">
-            <Badge variant="secondary">{meta.labelZh}</Badge>
-          </div>
-          <h3 className="font-display text-[17px] font-semibold tracking-tight">
+        <div className="mt-3 space-y-1.5 px-1">
+          <Badge variant="secondary">{meta.labelZh}</Badge>
+          <h3 className="font-display text-[16px] font-semibold tracking-tight">
             <Link to={`/boards/${board.slug}`} className="hover:underline">
               {board.title}
             </Link>
           </h3>
-          <p className="line-clamp-2 text-[14px] leading-relaxed text-muted-foreground">
-            {board.summary}
-          </p>
         </div>
       </article>
 

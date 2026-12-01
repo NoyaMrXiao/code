@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 
+import { BackBar } from "@/components/layout/BackBar"
 import { SiteFooter } from "@/components/layout/SiteFooter"
 import { SiteHeader } from "@/components/layout/SiteHeader"
 import { Badge } from "@/components/ui/badge"
@@ -45,11 +46,8 @@ export function AdaIndexPage() {
   return (
     <div className="min-h-dvh">
       <SiteHeader />
-      <main className="ipad-shell px-5 pb-8 pt-5 safe-px md:px-8">
-        <div className="mb-5 flex items-center justify-between gap-3">
-          <h1 className="font-display text-[22px] font-semibold tracking-tight">獲獎</h1>
-          <p className="text-[14px] text-muted-foreground">{list.length}</p>
-        </div>
+      <main className="ipad-shell px-5 pb-8 pt-4 safe-px md:px-8">
+        <BackBar to="/" label="返回首頁" />
 
         <Tabs
           value={String(year)}
