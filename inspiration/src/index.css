@@ -4,26 +4,27 @@
 
 @layer base {
   :root {
-    --background: 210 33% 95%;
-    --foreground: 210 28% 12%;
+    /* Gallery tool palette — light Refero/Mobbin-adjacent, not cream/purple */
+    --background: 220 16% 96%;
+    --foreground: 220 20% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 210 28% 12%;
+    --card-foreground: 220 20% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 210 28% 12%;
-    --primary: 210 28% 12%;
-    --primary-foreground: 204 33% 97%;
-    --secondary: 200 28% 92%;
-    --secondary-foreground: 210 28% 16%;
-    --muted: 205 24% 90%;
-    --muted-foreground: 210 14% 42%;
-    --accent: 171 63% 33%;
+    --popover-foreground: 220 20% 10%;
+    --primary: 220 20% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 16% 20%;
+    --muted: 220 12% 92%;
+    --muted-foreground: 220 10% 42%;
+    --accent: 214 90% 52%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 210 18% 84%;
-    --input: 210 18% 84%;
-    --ring: 171 63% 33%;
-    --radius: 0.9rem;
+    --border: 220 12% 88%;
+    --input: 220 12% 88%;
+    --ring: 214 90% 52%;
+    --radius: 0.75rem;
   }
 
   * {
@@ -37,11 +38,9 @@
 
   body {
     @apply min-h-dvh bg-background font-sans text-foreground antialiased;
+    background-color: #f2f3f5;
     background-image:
-      radial-gradient(1200px 700px at 12% -10%, rgba(159, 214, 204, 0.45), transparent 55%),
-      radial-gradient(900px 600px at 90% 8%, rgba(140, 176, 210, 0.35), transparent 50%),
-      linear-gradient(180deg, #e8eef4 0%, #eef3f7 38%, #e6edf3 100%);
-    background-attachment: fixed;
+      linear-gradient(180deg, #f6f7f9 0%, #f0f1f4 100%);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -61,15 +60,20 @@
 
 @layer utilities {
   .safe-px {
-    padding-left: max(1.25rem, env(safe-area-inset-left));
-    padding-right: max(1.25rem, env(safe-area-inset-right));
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
   }
 
   .safe-pt {
-    padding-top: max(0.75rem, env(safe-area-inset-top));
+    padding-top: max(0.5rem, env(safe-area-inset-top));
   }
 
   .safe-pb {
-    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .gallery-dot {
+    background-image: radial-gradient(rgba(20, 24, 32, 0.08) 0.7px, transparent 0.7px);
+    background-size: 14px 14px;
   }
 }

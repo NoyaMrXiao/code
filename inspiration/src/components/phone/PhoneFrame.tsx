@@ -12,17 +12,17 @@ export function PhoneFrame({ children, className, screenClassName }: PhoneFrameP
   return (
     <div
       className={cn(
-        "relative w-full max-w-[320px] animate-phone-in aspect-[9/19.5] rounded-[42px] bg-[#1c2430] p-3 shadow-[0_24px_60px_rgba(21,32,43,0.12)]",
+        "relative w-full max-w-[280px] aspect-[9/19.4] rounded-[36px] bg-[#111318] p-[10px] shadow-phone",
         className,
       )}
     >
       <div
         className={cn(
-          "relative flex h-full flex-col overflow-hidden rounded-[32px] bg-[#f2f4f7] font-sans",
+          "relative flex h-full flex-col overflow-hidden rounded-[28px] bg-[#f4f5f7] font-sans",
           screenClassName,
         )}
       >
-        <div className="absolute left-1/2 top-2.5 z-10 h-7 w-24 -translate-x-1/2 rounded-[18px] bg-black" />
+        <div className="absolute left-1/2 top-2 z-10 h-6 w-[84px] -translate-x-1/2 rounded-full bg-black" />
         {children}
       </div>
     </div>
@@ -31,9 +31,9 @@ export function PhoneFrame({ children, className, screenClassName }: PhoneFrameP
 
 export function StatusBar() {
   return (
-    <div className="flex justify-between px-[18px] pb-1.5 pt-3.5 text-xs font-semibold text-black">
+    <div className="flex justify-between px-4 pb-1 pt-3 text-[11px] font-semibold text-black">
       <span>9:41</span>
-      <span>●●●</span>
+      <span className="tracking-tight">●●●</span>
     </div>
   )
 }
@@ -57,11 +57,11 @@ export function ListRow({
   }
 
   return (
-    <div className="flex items-center gap-3 border-b border-black/5 py-3 last:border-b-0">
-      <div className={cn("h-10 w-10 rounded-[10px] bg-gradient-to-br", tones[tone])} />
+    <div className="flex items-center gap-2.5 border-b border-black/[0.06] py-2.5 last:border-b-0">
+      <div className={cn("h-9 w-9 shrink-0 rounded-[9px] bg-gradient-to-br", tones[tone])} />
       <div className="min-w-0 flex-1">
-        <div className="font-semibold text-[15px] text-black">{title}</div>
-        <div className="text-[13px] text-[#8e8e93]">{subtitle}</div>
+        <div className="truncate text-[13px] font-semibold text-black">{title}</div>
+        <div className="truncate text-[11px] text-[#8e8e93]">{subtitle}</div>
       </div>
       {trailing}
     </div>

@@ -7,7 +7,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
@@ -16,41 +16,45 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 flex items-center justify-between gap-4 border-b border-transparent bg-[#eef3f7]/72 px-5 py-3.5 safe-pt backdrop-blur-xl transition-colors",
-        scrolled && "border-border/70 bg-[#eef3f7]/90",
+        "sticky top-0 z-40 border-b border-transparent bg-[#f2f3f5]/85 safe-pt backdrop-blur-xl transition-colors",
+        scrolled && "border-border/80 bg-[#f2f3f5]/95",
       )}
     >
-      <Link to="/" className="flex items-baseline gap-2.5 font-display font-bold tracking-tight">
-        <span className="text-[1.35rem]">圖念</span>
-        <span className="text-[0.78rem] font-medium uppercase tracking-[0.04em] text-muted-foreground">
-          Atelier
-        </span>
-      </Link>
-      <nav className="flex flex-wrap justify-end gap-1.5" aria-label="主要導覽">
-        <NavLink
-          to="/#gallery"
-          className="rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:bg-seafoam/10 hover:text-seafoam-deep"
-        >
-          靈感
-        </NavLink>
-        <NavLink
-          to="/#method"
-          className="rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:bg-seafoam/10 hover:text-seafoam-deep"
-        >
-          方法
-        </NavLink>
-        <NavLink
-          to="/boards/navigation"
-          className={({ isActive }) =>
-            cn(
-              "rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:bg-seafoam/10 hover:text-seafoam-deep",
-              isActive && "bg-seafoam/10 text-seafoam-deep",
-            )
-          }
-        >
-          開始閱讀
-        </NavLink>
-      </nav>
+      <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-4 px-4 safe-px md:px-6">
+        <Link to="/" className="flex items-center gap-2.5">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink text-[11px] font-bold tracking-tight text-white">
+            圖
+          </span>
+          <span className="font-display text-[15px] font-bold tracking-tight">圖念</span>
+          <span className="hidden text-[12px] text-muted-foreground sm:inline">iOS Patterns</span>
+        </Link>
+
+        <nav className="flex items-center gap-1 text-[13px]" aria-label="主要導覽">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              cn(
+                "rounded-full px-3 py-1.5 text-muted-foreground transition hover:bg-black/5 hover:text-foreground",
+                isActive && "bg-white text-foreground shadow-sm",
+              )
+            }
+          >
+            Explore
+          </NavLink>
+          <NavLink
+            to="/boards/navigation"
+            className={({ isActive }) =>
+              cn(
+                "rounded-full px-3 py-1.5 text-muted-foreground transition hover:bg-black/5 hover:text-foreground",
+                isActive && "bg-white text-foreground shadow-sm",
+              )
+            }
+          >
+            Flows
+          </NavLink>
+        </nav>
+      </div>
     </header>
   )
 }

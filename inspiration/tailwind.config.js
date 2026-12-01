@@ -5,9 +5,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Syne"', '"Noto Sans TC"', "sans-serif"],
+        display: ['"Plus Jakarta Sans"', '"Noto Sans TC"', "sans-serif"],
         serif: ['"Source Serif 4"', '"Noto Serif TC"', "serif"],
-        sans: ['"DM Sans"', '"Noto Sans TC"', "sans-serif"],
+        sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -43,11 +43,11 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        ink: "#15202b",
-        seafoam: {
-          DEFAULT: "#1f8a7a",
-          soft: "#9fd6cc",
-          deep: "#14685c",
+        ink: "#141820",
+        signal: {
+          DEFAULT: "#2f6bfd",
+          soft: "#dbe6ff",
+          deep: "#1d4ed8",
         },
       },
       borderRadius: {
@@ -55,22 +55,18 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      boxShadow: {
+        phone: "0 18px 40px rgba(15, 18, 28, 0.14), 0 2px 6px rgba(15, 18, 28, 0.06)",
+        lift: "0 10px 28px rgba(15, 18, 28, 0.1)",
+      },
       keyframes: {
-        "rise-in": {
-          from: { opacity: "0", transform: "translateY(18px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
         "phone-in": {
-          from: { opacity: "0", transform: "translateY(24px) rotate(-1.5deg)" },
-          to: { opacity: "1", transform: "translateY(0) rotate(0)" },
+          from: { opacity: "0", transform: "translateY(16px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
         "sheet-up": {
           from: { transform: "translateY(110%)" },
           to: { transform: "translateY(0)" },
-        },
-        "atmosphere-drift": {
-          from: { transform: "scale(1) translate(0, 0)" },
-          to: { transform: "scale(1.06) translate(-1.5%, 1%)" },
         },
         "swipe-hint": {
           "0%, 20%": { transform: "translateX(0)" },
@@ -78,17 +74,20 @@ export default {
           "85%, 100%": { transform: "translateX(0)" },
         },
         pulseRing: {
-          "70%": { boxShadow: "0 0 0 12px rgba(0,122,255,0)" },
-          "100%": { boxShadow: "0 0 0 0 rgba(0,122,255,0)" },
+          "70%": { boxShadow: "0 0 0 12px rgba(47,107,253,0)" },
+          "100%": { boxShadow: "0 0 0 0 rgba(47,107,253,0)" },
+        },
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(8px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
-        "rise-in": "rise-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both",
-        "phone-in": "phone-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both",
-        "sheet-up": "sheet-up 0.7s cubic-bezier(0.2, 0.85, 0.2, 1) 0.2s both",
-        "atmosphere-drift": "atmosphere-drift 18s ease-in-out infinite alternate",
+        "phone-in": "phone-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both",
+        "sheet-up": "sheet-up 0.7s cubic-bezier(0.2, 0.85, 0.2, 1) 0.15s both",
         "swipe-hint": "swipe-hint 2.8s ease-in-out infinite",
         pulseRing: "pulseRing 1.8s ease-out infinite",
+        "fade-up": "fade-up 0.45s ease-out both",
       },
     },
   },
